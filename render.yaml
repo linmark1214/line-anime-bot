@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: line-anime-bot
+    runtime: python
+    plan: free
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_IMAGE_MODEL
+        value: gemini-nano-banana-2.1
+      - key: GEMINI_IMAGE_SIZE
+        value: 1K
+      - key: USD_TO_TWD
+        value: "32.5"
+      - key: PENDING_TTL_SECONDS
+        value: "180"
+      - key: IMAGE_CACHE_TTL_SECONDS
+        value: "1800"
+      - key: ALLOW_PUSH_FALLBACK
+        value: "true"
